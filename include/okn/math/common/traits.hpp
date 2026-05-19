@@ -1,8 +1,37 @@
-//
-// Created by Teamkiller on 2025/12/23.
-//
+#pragma once
 
-#ifndef OKN_MATH_TRAITS_HPP
-#define OKN_MATH_TRAITS_HPP
+#include <type_traits>
 
-#endif //OKN_MATH_TRAITS_HPP
+namespace okn::math {
+
+template <class T>
+struct number_traits {
+    static constexpr bool is_floating_point = false;
+    static constexpr bool is_integral = false;
+};
+
+template <>
+struct number_traits<float> {
+    static constexpr bool is_floating_point = true;
+    static constexpr bool is_integral = false;
+};
+
+template <>
+struct number_traits<double> {
+    static constexpr bool is_floating_point = true;
+    static constexpr bool is_integral = false;
+};
+
+template <>
+struct number_traits<int> {
+    static constexpr bool is_floating_point = false;
+    static constexpr bool is_integral = true;
+};
+
+template <class T>
+concept arithmetic_type = std::is_arithmetic_v<T>;
+
+template <class T>
+concept floating_point_type = std::is_floating_point_v<T>;
+
+} // namespace okn::math

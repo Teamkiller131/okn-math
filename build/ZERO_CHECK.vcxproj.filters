@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="D:\OmniKillerNexus\modules\okn-math\build\CMakeFiles\913e30dd5a72ca60cd259dd5343be5b8\generate.stamp.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{F09AB10A-FA12-3DEA-838D-3D134A9B5710}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

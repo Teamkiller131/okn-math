@@ -1,8 +1,28 @@
-//
-// Created by Teamkiller on 2025/12/23.
-//
+#pragma once
 
-#ifndef OKN_MATH_EASING_HPP
-#define OKN_MATH_EASING_HPP
+#include <okn/math/common/types.hpp>
 
-#endif //OKN_MATH_EASING_HPP
+namespace okn::math {
+
+enum class EasingType {
+    Linear,
+    InQuad,
+    OutQuad,
+    InOutQuad,
+    InCubic,
+    OutCubic,
+    InOutCubic,
+    InElastic,
+    OutElastic,
+    InOutElastic,
+    InBack,
+    OutBack,
+    InOutBack,
+    InBounce,
+    OutBounce,
+    InOutBounce
+};
+
+auto ease(EasingType type, f32 t) -> f32;
+
+} // namespace okn::math

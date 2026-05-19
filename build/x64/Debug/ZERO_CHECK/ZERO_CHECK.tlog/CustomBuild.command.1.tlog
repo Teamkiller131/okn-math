@@ -1,0 +1,10 @@
+^D:\OMNIKILLERNEXUS\MODULES\OKN-MATH\BUILD\CMAKEFILES\913E30DD5A72CA60CD259DD5343BE5B8\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SD:/OmniKillerNexus/modules/okn-math -BD:/OmniKillerNexus/modules/okn-math/build --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file D:/OmniKillerNexus/modules/okn-math/build/okn-math.slnx
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
