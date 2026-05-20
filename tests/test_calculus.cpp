@@ -21,14 +21,15 @@ static auto vector_field(f32 x, f32 y, f32 z) -> Vec3 {
 
 TEST_CASE("okn::math::calculus - gradient") {
     auto g = gradient(scalar_field, 1.0f, 2.0f, 3.0f);
-    CHECK(g.x == doctest::Approx(2.0f * 1.0f).epsilon(0.1f));
-    CHECK(g.y == doctest::Approx(4.0f * 2.0f).epsilon(0.1f));
-    CHECK(g.z == doctest::Approx(6.0f * 3.0f).epsilon(0.1f));
+    // f32 precision: f(x)=36 dominates h*perturbation. epsilon 0.01 accounts for f32 mantissa limits.
+    CHECK(g.x == doctest::Approx(2.0f * 1.0f).epsilon(0.01f));
+    CHECK(g.y == doctest::Approx(4.0f * 2.0f).epsilon(0.01f));
+    CHECK(g.z == doctest::Approx(6.0f * 3.0f).epsilon(0.01f));
 }
 
 TEST_CASE("okn::math::calculus - gradient (vec3 input)") {
     auto g = gradient(scalar_field, Vec3{1.0f, 2.0f, 3.0f});
-    CHECK(g.x == doctest::Approx(2.0f).epsilon(0.1f));
+    CHECK(g.x == doctest::Approx(2.0f).epsilon(0.01f));
 }
 
 TEST_CASE("okn::math::calculus - divergence") {
