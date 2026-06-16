@@ -35,6 +35,12 @@ public:
     [[nodiscard]] auto to_mat3() const noexcept -> Mat3;
     [[nodiscard]] auto to_mat4() const noexcept -> Mat4;
 
+    // Rotate a vector by this (assumed unit) quaternion.
+    [[nodiscard]] auto rotate(const Vec3& v) const noexcept -> Vec3;
+    // Signed rotation angle about +Z (radians). For the 2D path: a sprite whose
+    // physics body only spins about Z reads its facing angle from here.
+    [[nodiscard]] auto angle_z() const noexcept -> f32;
+
     [[nodiscard]] static auto identity() noexcept -> Quat;
     [[nodiscard]] static auto from_axis_angle(const Vec3& axis, f32 angle_rad) noexcept -> Quat;
     [[nodiscard]] static auto from_euler(f32 x_rad, f32 y_rad, f32 z_rad) noexcept -> Quat;
